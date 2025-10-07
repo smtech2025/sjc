@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. Joseph's College - Admin Panel</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --navy: #0A1F44; 
+            --navy-light: #1a3a6b; 
+            --navy-dark: #08152b;
+            --yellow: #FFB800; 
+            --yellow-light: #FFC933;
+            --white: #ffffff; 
+            --light-bg: #f8f9fc; 
+            --text: #2c3e50; 
+            --text-light: #6c757d;
+            --danger: #E74C3C;
+            --success: #27ae60;
+        }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            color: var(--text); 
+            background: var(--light-bg); 
+        }
+        h2, h3, h4 { color: var(--navy); }
+        
+        .page-hero { 
+            background: var(--navy); 
+            padding: 4rem 3rem; 
+            color: var(--white); 
+            text-align: center; 
+        }
+        
+        .admin-page { min-height: 100vh; padding-bottom: 4rem; }
+        .admin-container { 
+            max-width: 1400px; 
+            margin: 2rem auto 0; 
+            padding: 0 3rem; 
+            display: grid; 
+            grid-template-columns: 280px 1fr; 
+            gap: 3rem; 
+        }
+        .admin-sidebar { 
+            background: var(--navy); 
+            color: var(--white); 
+            padding: 2rem 1.5rem; 
+            border-radius: 15px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+            position: sticky; 
+            top: 20px; 
+            max-height: calc(100vh - 40px); 
+            overflow-y: auto;
+        }
+        .admin-menu a { 
+            display: block; 
+            padding: 0.8rem 1rem; 
+            text-decoration: none; 
+            color: rgba(255,255,255,0.8); 
+            border-radius: 8px; 
+            margin-bottom: 0.5rem; 
+            transition: all 0.3s; 
+        }
+        .admin-menu a:hover, .admin-menu a.admin-active { 
+            background: var(--navy-light); 
+            color: var(--yellow); 
+        }
+        .admin-content { 
+            background: var(--white); 
+            padding: 2.5rem; 
+            border-radius: 20px; 
+            box-shadow: 0 5px 20px rgba(10, 31, 68, 0.05); 
+        }
+
+        .admin-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 1.5rem; 
+            border-radius: 10px; 
+            overflow: hidden;
+        }
+        .admin-table th, .admin-table td { 
+            border: 1px solid #eee; 
+            padding: 12px; 
+            text-align: left; 
+            vertical-align: middle; 
+        }
+        .admin-table th { 
+            background-color: var(--navy-light); 
+            color: var(--white); 
+            font-weight: 600; 
+        }
+        .admin-table tr:nth-child(even) { background-color: #f9f9f9; }
+        .admin-table td button {
+            background: var(--yellow); 
+            color: var(--navy); 
+            border: none; 
+            padding: 0.4rem 0.8rem; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            margin-right: 0.5rem; 
+            transition: background 0.3s; 
+            font-weight: 500;
+        }
+        .admin-table td button:hover { background: var(--yellow-light); }
+        .admin-table td button:disabled { 
+            opacity: 0.5; 
+            cursor: not-allowed; 
+        }
+        .delete-btn { 
+            background: var(--danger) !important; 
+            color: var(--white) !important; 
+        }
+        .delete-btn:hover { background: #C0392B !important; }
+
+        .admin-form label, .login-form label { 
+            display: block; 
+            margin-top: 1rem; 
+            font-weight: 600; 
+            color: var(--navy); 
+        }
+        .admin-form input[type="text"], 
+        .admin-form input[type="url"], 
+        .admin-form textarea, 
+        .admin-form input[type="date"], 
+        .admin-form select,
+        .login-form input[type="text"], 
+        .login-form input[type="password"],
+        .admin-form input[type="file"] {
+            width: 100%; 
+            padding: 0.8rem; 
+            margin-top: 0.5rem; 
+            border: 1px solid #ddd; 
+            border-radius: 8px; 
+            font-size: 1rem;
+        }
+        .admin-form textarea { resize: vertical; min-height: 100px; }
+        .admin-form button[type="submit"], 
+        .login-form button[type="submit"] {
+            margin-top: 1.5rem; 
+            background: var(--navy); 
+            color: var(--white); 
+            padding: 1rem 2rem; 
+            border: none; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            font-size: 1.05rem; 
+            font-weight: 600; 
+            transition: background 0.3s;
+        }
+        .admin-form button[type="submit"]:hover, 
+        .login-form button[type="submit"]:hover { 
+            background: var(--navy-light); 
+        }
+        .admin-form button[type="submit"]:disabled,
+        .login-form button[type="submit"]:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .form-action-buttons { 
+            display: flex; 
+            gap: 1rem; 
+            margin-top: 2rem; 
+        }
+        
+        .login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+        }
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            padding: 3rem;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+        .login-card h2 { margin-bottom: 0.5rem; font-size: 2rem; }
+        .login-card p { color: var(--text-light); margin-bottom: 2rem; }
+        .login-error { 
+            color: var(--danger); 
+            margin-top: 1rem; 
+            font-weight: 600; 
+            padding: 0.5rem;
+            background: rgba(231, 76, 60, 0.1);
+            border-radius: 5px;
+        }
+
+        #preview-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+            padding: 10px;
+            border: 1px dashed #ccc;
+            border-radius: 8px;
+            min-height: 100px;
+            align-items: center;
+        }
+        .preview-item {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .form-checkbox-group { 
+            display: flex; 
+            align-items: center; 
+            margin-top: 1rem; 
+            gap: 10px; 
+        }
+        .form-checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+            transform: scale(1.3);
+            cursor: pointer;
+        }
+
+        .table-thumb { 
+            width: 50px; 
+            height: 50px; 
+            object-fit: cover; 
+            border-radius: 4px; 
+            vertical-align: middle; 
+            margin-right: 10px; 
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: var(--white);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(-10px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        @media (max-width: 1024px) {
+            .admin-container { 
+                grid-template-columns: 1fr; 
+                padding: 0 1.5rem;
+            }
+            .admin-sidebar { 
+                border-radius: 15px; 
+                position: static; 
+                max-height: none; 
+            }
+            .page-hero { padding: 3rem 1.5rem; }
+        }
+
+        .portal-btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <main id="admin-app-content"></main>
+    <div id="custom-modal-container"></div>
+
+    <script>
+        const API_BASE_URL = window.location.origin;
+        const TOKEN_KEY = 'sjc_admin_token';
+        
+        let DATABASE = {};
+        let selectedFiles = [];
+        
+        const ADMIN_STATE = { 
+            currentView: 'dashboard', 
+            editingId: null, 
+            editingType: null, 
+            username: null 
+        };
+
+        // DOM references
+        let adminAppContent;
+        let modalContainer;
+
+        // API wrapper with authentication
+        async function callApi(url, options = {}) {
+            const token = localStorage.getItem(TOKEN_KEY);
+            
+            if (token) {
+                options.headers = { ...options.headers, 'X-Access-Token': token };
+            }
+            
+            if (options.body && !(options.body instanceof FormData)) {
+                options.headers = { ...options.headers, 'Content-Type': 'application/json' };
+            } else if (options.body instanceof FormData) {
+                delete options.headers?.['Content-Type'];
+            }
+            
+            const response = await fetch(url, options);
+            
+            if (response.status === 401) {
+                localStorage.removeItem(TOKEN_KEY);
+                showCustomModal("Session expired. Please log in again.");
+                renderLoginForm();
+                throw new Error("Unauthorized");
+            }
+            return response;
+        }
+
+        // Authentication
+        function checkAuthStatus() {
+            return localStorage.getItem(TOKEN_KEY) !== null;
+        }
+        
+        async function loadInitialData() {
+            if (!checkAuthStatus()) {
+                renderLoginForm();
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/data`);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                DATABASE = await response.json();
+                ADMIN_STATE.username = ADMIN_STATE.username || 'Administrator';
+                adminRouter();
+            } catch (error) {
+                console.error("Data load error:", error);
+                adminAppContent.innerHTML = `
+                    <div class="login-wrapper">
+                        <div class="login-card">
+                            <h2 style="color: var(--danger);">Connection Error</h2>
+                            <p>Cannot reach the backend API. Error: ${error.message}</p>
+                            <button onclick="location.reload()" style="background: var(--navy); color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 8px; cursor: pointer;">Retry</button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            adminAppContent = document.getElementById('admin-app-content');
+            modalContainer = document.getElementById('custom-modal-container');
+            window.addEventListener('hashchange', adminRouter);
+            loadInitialData();
+        });
+
+        function renderLoginForm(errorMessage = null) {
+            adminAppContent.innerHTML = `
+                <div class="login-wrapper">
+                    <div class="login-card">
+                        <h2>SJC Admin Login</h2>
+                        <p>Prefect or Administrator credentials required</p>
+                        <form id="login-form" class="login-form">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" name="username" required autocomplete="username">
+                            
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" required autocomplete="current-password">
+                            
+                            ${errorMessage ? `<div class="login-error">${errorMessage}</div>` : ''}
+
+                            <button type="submit" id="login-btn">Login</button>
+                        </form>
+                    </div>
+                </div>
+            `;
+            document.getElementById('login-form').addEventListener('submit', handleLogin);
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const form = e.target;
+            const btn = document.getElementById('login-btn');
+            const data = Object.fromEntries(new FormData(form).entries());
+            
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading-spinner"></span> Logging in...';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem(TOKEN_KEY, result.token);
+                    ADMIN_STATE.username = result.username;
+                    showCustomModal(`Welcome, ${result.username}!`);
+                    await loadInitialData();
+                } else {
+                    renderLoginForm(result.message || 'Invalid credentials');
+                }
+            } catch (error) {
+                renderLoginForm(`Network error: ${error.message}`);
+            }
+        }
+
+        async function adminLogout() {
+            try {
+                await callApi(`${API_BASE_URL}/api/logout`, { method: 'POST' });
+            } catch (e) {
+                // Ignore errors during logout
+            } finally {
+                localStorage.removeItem(TOKEN_KEY);
+                showCustomModal("Logged out successfully");
+                setTimeout(() => window.location.href = '/', 1000);
+            }
+        }
+
+        // Router
+        function adminRouter() {
+            if (!checkAuthStatus()) {
+                renderLoginForm();
+                return;
+            }
+            
+            const hash = window.location.hash.substring(1);
+            if (!hash || hash === '#') {
+                window.location.hash = '#admin/dashboard';
+                return;
+            }
+
+            const path = hash.split('/');
+            ADMIN_STATE.currentView = path[1] || 'dashboard';
+            ADMIN_STATE.editingType = path[2];
+            ADMIN_STATE.editingId = path[3];
+            
+            renderAdminPanel();
+        }
+
+        function renderAdminPanel() {
+            const { currentView, editingType } = ADMIN_STATE;
+            const viewTitles = {
+                'dashboard': 'Admin Dashboard',
+                'sports-list': 'Manage Sports',
+                'associations-list': 'Manage Associations',
+                'gallery-list': 'Manage Photo Gallery',
+                'edit': `Edit ${capitalize(editingType)}`,
+                'add': `Add New ${capitalize(editingType)}`
+            };
+
+            adminAppContent.innerHTML = `
+                <section class="admin-page">
+                    <div class="page-hero">
+                        <h2 style="color: var(--white); margin: 0;">${viewTitles[currentView] || 'Admin Panel'}</h2>
+                        <p style="color: rgba(255,255,255,0.8); margin-top: 0.5rem;">Welcome, ${ADMIN_STATE.username}</p>
+                    </div>
+                    <div class="admin-container">
+                        <div class="admin-sidebar">
+                            <h3 style="margin-bottom: 1.5rem;">Navigation</h3>
+                            <div class="admin-menu">
+                                ${renderNavLinks()}
+                                <a href="/" style="margin-top: 2rem; color: var(--yellow);">← Back to Site</a>
+                            </div>
+                            <button onclick="adminLogout()" style="width: 100%; margin-top: 2rem; background: var(--danger); color: white; padding: 0.75rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">Logout</button>
+                        </div>
+                        <div class="admin-content" id="admin-content-view">
+                            ${renderContentView()}
+                        </div>
+                    </div>
+                </section>
+            `;
+
+            attachEventListeners();
+        }
+
+        function renderNavLinks() {
+            const { currentView } = ADMIN_STATE;
+            const links = [
+                { href: '#admin/dashboard', icon: '📊', text: 'Dashboard', active: currentView === 'dashboard' },
+                { href: '#admin/staff-list', icon: '🧑‍🏫', text: 'Staff', active: currentView.includes('staff') },
+                { href: '#admin/sports-list', icon: '⚽', text: 'Sports', active: currentView.includes('sports') },
+                { href: '#admin/associations-list', icon: '🎯', text: 'Associations', active: currentView.includes('associations') },
+                { href: '#admin/gallery-list', icon: '📸', text: 'Gallery', active: currentView.includes('gallery') }
+            ];
+
+            return links.map(link => 
+                `<a href="${link.href}" class="${link.active ? 'admin-active' : ''}">${link.icon} ${link.text}</a>`
+            ).join('');
+        }
+
+        function renderContentView() {
+            const { currentView, editingType, editingId } = ADMIN_STATE;
+
+            if (currentView === 'dashboard') return renderDashboard();
+            if (currentView.includes('-list')) return renderList(currentView.split('-')[0]);
+            if (currentView === 'add' || currentView === 'edit') return renderForm(editingType, editingId);
+            
+            return '<p>Select a section from the sidebar</p>';
+        }
+
+        function renderDashboard() {
+            const counts = {
+                staff: (DATABASE.staff || []).length,
+                sports: (DATABASE.sports || []).length,
+                associations: (DATABASE.associations || []).length,
+                gallery: (DATABASE.gallery || []).length
+            };
+
+            return `
+                <h2>Welcome, ${ADMIN_STATE.username}!</h2>
+                <p style="margin-top: 1rem; color: var(--text-light);">Manage content for St. Joseph's College website</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 3rem;">
+                    <div style="padding: 2rem; border-radius: 15px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                        <h3 style="color: white; font-size: 2.5rem; margin-bottom: 0.5rem;">${counts.staff}</h3>
+                        <p style="margin: 0; opacity: 0.9;">Staff Members</p>
+                    </div>
+                    <div style="padding: 2rem; border-radius: 15px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+                        <h3 style="color: white; font-size: 2.5rem; margin-bottom: 0.5rem;">${counts.sports}</h3>
+                        <p style="margin: 0; opacity: 0.9;">Sports</p>
+                    </div>
+                    <div style="padding: 2rem; border-radius: 15px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">
+                        <h3 style="color: white; font-size: 2.5rem; margin-bottom: 0.5rem;">${counts.associations}</h3>
+                        <p style="margin: 0; opacity: 0.9;">Associations</p>
+                    </div>
+                    <div style="padding: 2rem; border-radius: 15px; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333;">
+                        <h3 style="font-size: 2.5rem; margin-bottom: 0.5rem;">${counts.gallery}</h3>
+                        <p style="margin: 0; opacity: 0.8;">Gallery Items</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 3rem;">Quick Actions</h3>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+                    <a href="#admin/add/staff" class="portal-btn" style="background: var(--yellow); color: var(--navy);">+ Add Staff</a>
+                    <a href="#admin/add/sports" class="portal-btn" style="background: var(--yellow); color: var(--navy);">+ Add Sport</a>
+                    <a href="#admin/add/associations" class="portal-btn" style="background: var(--yellow); color: var(--navy);">+ Add Association</a>
+                    <a href="#admin/add/gallery" class="portal-btn" style="background: var(--yellow); color: var(--navy);">+ Add Photo</a>
+                </div>
+            `;
+        }
+
+        function renderList(type) {
+            const data = DATABASE[type] || [];
+            const subtitleMap = { staff: 'position', sports: 'coach', associations: 'patron', gallery: 'category' };
+            const subtitleKey = subtitleMap[type];
+
+            const rows = data.map(item => {
+                const latest = type === 'gallery' && item.is_latest ? '<span style="color: var(--yellow); font-weight: 700;"> (LATEST)</span>' : '';
+                const imgSrc = type === 'gallery' ? item.main_src : item.img;
+                const thumb = (type === 'gallery' || type === 'staff') && imgSrc ? `<img src="${imgSrc}" class="table-thumb" alt="" onerror="this.src='https://placehold.co/50x50/D1D5DB/1F2937?text=?'">` : '';
+
+                return `
+                    <tr>
+                        <td style="font-size: 0.85rem;">${item.id}</td>
+                        <td>${thumb} ${item.emoji || ''} ${item.name || item.title}${latest}</td>
+                        <td>${item[subtitleKey] || '—'}</td>
+                        <td>
+                            <button onclick="window.location.hash='#admin/edit/${type}/${item.id}'">Edit</button>
+                            <button class="delete-btn" data-id="${item.id}" data-type="${type}">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('') || '<tr><td colspan="4" style="text-align:center; padding: 2rem; color: var(--text-light);">No items found</td></tr>';
+
+            return `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                    <h2>${capitalize(type)} (${data.length})</h2>
+                    <a href="#admin/add/${type}" class="portal-btn" style="background: var(--navy); color: var(--white);">+ Add ${capitalize(type.slice(0, -1))}</a>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name / Title</th>
+                            <th>${capitalize(subtitleKey)}</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            `;
+        }
+
+        function renderForm(type, id) {
+            const isEditing = !!id;
+            const item = isEditing ? (DATABASE[type] || []).find(i => i.id === id) || {} : {};
+            selectedFiles = [];
+
+            let fields = '';
+            
+            if (type === 'staff') {
+                fields = `
+                    <label>Staff Member Name *</label>
+                    <input type="text" name="name" value="${item.name || ''}" required>
+                    
+                    <label>Position *</label>
+                    <input type="text" name="position" value="${item.position || ''}" required>
+                    
+                    <label>Subject *</label>
+                    <input type="text" name="subject" value="${item.subject || ''}" required>
+                    
+                    <label>Profile Image URL *</label>
+                    <input type="url" name="img" value="${item.img || ''}" required>
+                    
+                    <label>Biography *</label>
+                    <textarea name="bio" required>${item.bio || ''}</textarea>
+                `;
+            } else if (type === 'sports') {
+                fields = `
+                    <label>Sport Name *</label>
+                    <input type="text" name="name" value="${item.name || ''}" required>
+                    
+                    <label>Emoji</label>
+                    <input type="text" name="emoji" value="${item.emoji || ''}" maxlength="5">
+                    
+                    <label>Coach Name *</label>
+                    <input type="text" name="coach" value="${item.coach || ''}" required>
+                    
+                    <label>Image URL *</label>
+                    <input type="url" name="img" value="${item.img || ''}" required>
+                    
+                    <label>Description *</label>
+                    <textarea name="description" required>${item.description || ''}</textarea>
+                `;
+            } else if (type === 'associations') {
+                fields = `
+                    <label>Association Name *</label>
+                    <input type="text" name="name" value="${item.name || ''}" required>
+                    
+                    <label>Emoji</label>
+                    <input type="text" name="emoji" value="${item.emoji || ''}" maxlength="5">
+                    
+                    <label>Patron Name *</label>
+                    <input type="text" name="patron" value="${item.patron || ''}" required>
+                    
+                    <label>Focus/Activities *</label>
+                    <input type="text" name="focus" value="${item.focus || ''}" required>
+                    
+                    <label>Image URL *</label>
+                    <input type="url" name="img" value="${item.img || ''}" required>
+                    
+                    <label>Description *</label>
+                    <textarea name="description" required>${item.description || ''}</textarea>
+                `;
+            } else if (type === 'gallery') {
+                const relatedOptions = [
+                    { id: '', name: 'None' },
+                    ...(DATABASE.sports || []).map(s => ({ id: s.id, name: `${s.name} (Sport)` })),
+                    ...(DATABASE.associations || []).map(a => ({ id: a.id, name: `${a.name} (Assoc)` }))
+                ].map(opt => `<option value="${opt.id}" ${item.related_id === opt.id ? 'selected' : ''}>${opt.name}</option>`).join('');
+
+                fields = `
+                    <label>Title *</label>
+                    <input type="text" name="title" value="${item.title || ''}" required>
+                    
+                    <label>Main Image URL</label>
+                    <input type="url" name="main_src" value="${item.main_src || ''}">
+                    
+                    <div class="form-checkbox-group">
+                        <input type="checkbox" id="is_latest" name="is_latest" value="true" ${item.is_latest ? 'checked' : ''}>
+                        <label for="is_latest" style="margin: 0;">Show on homepage as latest</label>
+                    </div>
+                    
+                    <label>Upload Images (Optional)</label>
+                    <input type="file" id="file_uploads" name="file_uploads" multiple accept="image/*,.nrrd">
+                    <div id="preview-container">
+                        ${(item.additional_srcs || []).map(src => `<img src="${src}" class="preview-item" alt="">`).join('')}
+                    </div>
+                    
+                    <label>NRRD File URL (Optional)</label>
+                    <input type="url" name="nrrd_src" value="${item.nrrd_src || ''}">
+                    
+                    <label>Category *</label>
+                    <select name="category" required>
+                        <option value="school" ${item.category === 'school' ? 'selected' : ''}>School Events</option>
+                        <option value="sports" ${item.category === 'sports' ? 'selected' : ''}>Sports</option>
+                        <option value="associations" ${item.category === 'associations' ? 'selected' : ''}>Associations</option>
+                        <option value="occasions" ${item.category === 'occasions' ? 'selected' : ''}>Special Occasions</option>
+                    </select>
+                    
+                    <label>Related Sport/Association</label>
+                    <select name="related_id">${relatedOptions}</select>
+                    
+                    <label>Date (YYYY-MM) *</label>
+                    <input type="text" name="date" value="${item.date || ''}" placeholder="2024-10" required>
+                `;
+            }
+
+            return `
+                <h3>${isEditing ? `Edit: ${item.name || item.title}` : `Add ${capitalize(type.slice(0, -1))}`}</h3>
+                <form id="admin-form" class="admin-form" data-type="${type}" data-id="${id || ''}">
+                    ${fields}
+                    <div class="form-action-buttons">
+                        <button type="submit" id="form-submit-btn">${isEditing ? 'Save Changes' : 'Create'}</button>
+                        <a href="#admin/${type}-list" class="portal-btn" style="background: #ccc; color: var(--text);">Cancel</a>
+                    </div>
+                </form>
+            `;
+        }
+
+        function attachEventListeners() {
+            const { currentView, editingType, editingId } = ADMIN_STATE;
+
+            if (currentView.includes('-list')) {
+                const table = document.querySelector('.admin-table');
+                if (table) {
+                    table.addEventListener('click', async (e) => {
+                        if (e.target.classList.contains('delete-btn')) {
+                            const id = e.target.dataset.id;
+                            const type = e.target.dataset.type;
+                            await handleDelete(type, id);
+                        }
+                    });
+                }
+            } else if (currentView === 'add' || currentView === 'edit') {
+                const form = document.getElementById('admin-form');
+                if (form) {
+                    if (editingType === 'gallery') {
+                        const fileInput = document.getElementById('file_uploads');
+                        if (fileInput) {
+                            fileInput.addEventListener('change', handleFilePreview);
+                        }
+                    }
+                    form.addEventListener('submit', handleFormSubmit);
+                }
+            }
+        }
+
+        function handleFilePreview(e) {
+            const container = document.getElementById('preview-container');
+            const files = e.target.files;
+            
+            selectedFiles = Array.from(files);
+            container.innerHTML = '';
+            
+            if (files.length === 0) {
+                container.innerHTML = '<p style="color: #ccc; font-size: 0.9em;">No files selected</p>';
+                return;
+            }
+
+            Array.from(files).forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.className = 'preview-item';
+                        container.appendChild(img);
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    const div = document.createElement('div');
+                    div.className = 'preview-item';
+                    div.style.cssText = 'display: flex; align-items: center; justify-content: center; background: #f0f0f0; font-size: 0.7em; text-align: center;';
+                    div.textContent = file.name.endsWith('.nrrd') ? 'NRRD' : 'File';
+                    container.appendChild(div);
+                }
+            });
+        }
+
+        async function readFileAsBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const result = reader.result;
+                    resolve(result.split(',')[1]);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function uploadFiles(files) {
+            if (files.length === 0) return [];
+            
+            const filesWithContent = await Promise.all(
+                files.map(async file => ({
+                    name: file.name,
+                    mimetype: file.type || (file.name.endsWith('.nrrd') ? 'application/octet-stream' : 'image/jpeg'),
+                    content_b64: await readFileAsBase64(file)
+                }))
+            );
+
+            try {
+                const response = await callApi(`${API_BASE_URL}/api/upload`, {
+                    method: 'POST',
+                    body: JSON.stringify({ files: filesWithContent })
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Upload failed');
+                }
+
+                const result = await response.json();
+                return result.urls.map(u => u.url);
+            } catch (error) {
+                console.error("Upload error:", error);
+                showCustomModal(`Upload failed: ${error.message}`);
+                return [];
+            }
+        }
+
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const submitBtn = document.getElementById('form-submit-btn');
+            const type = form.dataset.type;
+            const id = form.dataset.id;
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading-spinner"></span> Saving...';
+
+            try {
+                const formData = new FormData(form);
+                let data = Object.fromEntries(formData.entries());
+                
+                // Handle gallery-specific logic
+                if (type === 'gallery') {
+                    const currentItem = id ? (DATABASE.gallery || []).find(i => i.id === id) || {} : {};
+                    
+                    // Normalize checkbox
+                    data.is_latest = data.is_latest === 'true';
+                    
+                    // Handle file uploads
+                    if (selectedFiles.length > 0) {
+                        const uploadedUrls = await uploadFiles(selectedFiles);
+                        if (uploadedUrls.length === 0) {
+                            throw new Error('File upload failed');
+                        }
+                        
+                        const imageUrls = uploadedUrls.filter(url => !url.includes('.nrrd'));
+                        const nrrdUrl = uploadedUrls.find(url => url.includes('.nrrd'));
+                        
+                        data.additional_srcs = [...(currentItem.additional_srcs || []), ...imageUrls];
+                        if (nrrdUrl) data.nrrd_src = nrrdUrl;
+                        
+                        if (!data.main_src && imageUrls.length > 0) {
+                            data.main_src = imageUrls[0];
+                            data.additional_srcs.shift();
+                        }
+                    } else {
+                        data.additional_srcs = currentItem.additional_srcs || [];
+                        if (!data.nrrd_src) data.nrrd_src = currentItem.nrrd_src || null;
+                    }
+                    
+                    // Ensure main_src exists
+                    if (!data.main_src && data.additional_srcs.length > 0) {
+                        data.main_src = data.additional_srcs[0];
+                        data.additional_srcs.shift();
+                    }
+                }
+                
+                // Save to API
+                const isUpdate = !!id;
+                const method = isUpdate ? 'PUT' : 'POST';
+                const url = isUpdate ? `${API_BASE_URL}/api/${type}/${id}` : `${API_BASE_URL}/api/${type}`;
+                
+                const response = await callApi(url, {
+                    method,
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error || 'Save failed');
+                }
+
+                showCustomModal(`${capitalize(type.slice(0, -1))} ${isUpdate ? 'updated' : 'created'} successfully!`);
+                selectedFiles = [];
+                await loadInitialData();
+                window.location.hash = `#admin/${type}-list`;
+
+            } catch (error) {
+                console.error("Save error:", error);
+                showCustomModal(`Error: ${error.message}`);
+                submitBtn.disabled = false;
+                submitBtn.textContent = id ? 'Save Changes' : 'Create';
+            }
+        }
+
+        async function handleDelete(type, id) {
+            const item = (DATABASE[type] || []).find(i => i.id === id);
+            if (!item) return;
+
+            if (!confirm(`Delete "${item.name || item.title}"?`)) return;
+
+            try {
+                const response = await callApi(`${API_BASE_URL}/api/${type}/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) throw new Error('Delete failed');
+
+                showCustomModal('Item deleted successfully');
+                await loadInitialData();
+                window.location.hash = `#admin/${type}-list`;
+
+            } catch (error) {
+                console.error("Delete error:", error);
+                showCustomModal(`Delete failed: ${error.message}`);
+            }
+        }
+
+        function showCustomModal(message) {
+            const existing = document.getElementById('custom-modal');
+            if (existing) existing.remove();
+
+            const modal = document.createElement('div');
+            modal.id = 'custom-modal';
+            modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 100000; animation: fadeIn 0.3s;';
+            modal.innerHTML = `
+                <div style="background: white; padding: 2rem; border-radius: 15px; max-width: 400px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                    <p style="margin-bottom: 1.5rem; color: var(--text); font-size: 1.05rem;">${message}</p>
+                    <button onclick="this.closest('#custom-modal').remove()" style="background: var(--navy); color: white; padding: 0.6rem 2rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">OK</button>
+                </div>
+            `;
+            modalContainer.appendChild(modal);
+        }
+
+        function capitalize(str) {
+            if (!str) return '';
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+    </script>
+</body>
+</html>

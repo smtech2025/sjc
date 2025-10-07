@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="St. Joseph's College Nugegoda - Excellence in Catholic Education Since 1953">
+    <title>St. Joseph's College Nugegoda - Excellence in Education</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --navy: #0A1F44;
+            --navy-light: #1a3a6b;
+            --navy-dark: #051328;
+            --yellow: #FFB800;
+            --yellow-light: #FFC933;
+            --yellow-dark: #E6A600;
+            --white: #ffffff;
+            --light-bg: #f8f9fc;
+            --text: #2c3e50;
+            --text-light: #6c757d;
+            --success: #27ae60;
+            --danger: #e74c3c;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+        
+        html { scroll-behavior: smooth; }
+        
+        nav {
+            position: fixed;
+            width: 100%;
+            background: rgba(10, 31, 68, 0.98);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 30px rgba(10, 31, 68, 0.15);
+            transition: all 0.3s ease;
+        }
+        
+        nav.scrolled {
+            padding: 0.7rem 0;
+            box-shadow: 0 4px 20px rgba(10, 31, 68, 0.25);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 3rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover { transform: scale(1.02); }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-icon img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-text p {
+            font-size: 0.7rem;
+            color: var(--yellow);
+            margin-top: -3px;
+            letter-spacing: 1px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--yellow);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--yellow);
+        }
+        
+        .portal-btn {
+            background: var(--yellow);
+            color: var(--navy) !important;
+            padding: 0.8rem 1.8rem;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 184, 0, 0.6);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .portal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 184, 0, 0.4);
+            background: var(--yellow-light);
+        }
+        
+        .portal-btn::after { display: none; }
+        
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        
+        .menu-toggle span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background: var(--yellow);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 120px 3rem 4rem;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 50%, var(--navy-light) 100%);
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(5, 19, 40, 0.8) 0%, rgba(10, 31, 68, 0.7) 100%), 
+                        radial-gradient(circle at 20% 50%, rgba(255, 184, 0, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin: 1rem 0;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .hero-content p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.2rem;
+            margin: 1.5rem 0;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+        
+        .btn-primary {
+            background: var(--yellow);
+            color: var(--navy);
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 184, 0, 0.4);
+            background: var(--yellow-light);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--white);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            animation: fadeInRight 0.8s ease-out 0.6s backwards;
+        }
+        
+        .stat-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .stat-box:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        .stat-box h3 {
+            font-size: 2.5rem;
+            color: var(--yellow);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-box p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+        }
+        
+        section {
+            padding: 6rem 3rem;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-badge {
+            display: inline-block;
+            background: rgba(255, 184, 0, 0.1);
+            color: var(--yellow);
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+        
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .vision-mission {
+            background: var(--white);
+            padding: 6rem 3rem;
+        }
+
+        .vm-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .vm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .vm-card {
+            background: var(--light-bg);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(10, 31, 68, 0.08);
+            transition: all 0.3s;
+            border-left: 4px solid var(--yellow);
+        }
+
+        .vm-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(10, 31, 68, 0.15);
+        }
+
+        .vm-card h3 {
+            color: var(--navy);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .vm-card p {
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        .rector {
+            background: var(--light-bg);
+            padding: 6rem 3rem;
+        }
+
+        .rector-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .rector-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(10, 31, 68, 0.15);
+        }
+
+        .rector-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .rector-text h3 {
+            color: var(--navy);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .rector-text .title {
+            color: var(--yellow-dark);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .rector-text p {
+            color: var(--text);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .board {
+            background: var(--white);
+            padding: 6rem 3rem;
+        }
+
+        .board-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .board-member {
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .board-member:hover {
+            transform: translateY(-8px);
+        }
+
+        .board-member-image {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(10, 31, 68, 0.1);
+        }
+
+        .board-member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .board-member h3 {
+            color: var(--navy);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .board-member p {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .about {
+            background: var(--light-bg);
+        }
+        
+        .about-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            color: var(--navy);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-text p {
+            color: var(--text);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(10, 31, 68, 0.15);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .features {
+            background: var(--white);
+        }
+        
+        .features-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: var(--light-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(10, 31, 68, 0.08);
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--text);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--yellow), var(--yellow-light));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(10, 31, 68, 0.15);
+        }
+        
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            color: var(--navy);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .card-cta {
+            margin-top: 1.5rem;
+            color: var(--yellow);
+            font-weight: 700;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .feature-card:hover .card-cta {
+            color: var(--navy);
+        }
+        
+        .dynamic-page {
+            min-height: 80vh;
+            padding-top: 100px;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .page-hero {
+            background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+            padding: 8rem 3rem 4rem;
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 80% 20%, rgba(255, 184, 0, 0.1) 0%, transparent 50%);
+        }
+        
+        .page-hero h2 {
+            font-size: 3rem;
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .dynamic-grid {
+            max-width: 1400px;
+            margin: 4rem auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            padding: 0 3rem;
+        }
+        
+        .dynamic-card {
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(10, 31, 68, 0.1);
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--text);
+            cursor: pointer;
+            overflow: hidden;
+        }
+        
+        .dynamic-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(10, 31, 68, 0.2);
+        }
+        
+        .dynamic-card-image {
+            height: 280px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-bg);
+        }
+        
+        .dynamic-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .dynamic-card:hover .dynamic-card-image img {
+            transform: scale(1.1);
+        }
+        
+        .dynamic-card-content {
+            padding: 2rem;
+        }
+        
+        .dynamic-card-content h4 {
+            color: var(--navy);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .dynamic-card-content .subtitle {
+            color: var(--yellow-dark);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .detail-page-content {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 3rem;
+        }
+        
+        .detail-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(10, 31, 68, 0.1);
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: flex-start;
+        }
+        
+        .detail-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(10, 31, 68, 0.15);
+        }
+        
+        .detail-description h3 {
+            color: var(--navy);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .detail-description p {
+            line-height: 1.8;
+            color: var(--text);
+        }
+        
+        .gallery {
+            background: var(--light-bg);
+        }
+        
+        .gallery-filters {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .filter-btn {
+            background: var(--white);
+            color: var(--text);
+            border: 2px solid var(--text-light);
+            padding: 0.7rem 1.5rem;
+            margin: 0.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--yellow);
+            color: var(--navy);
+            border-color: var(--yellow);
+            font-weight: 600;
+            transform: translateY(-2px);
+        }
+        
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .gallery-item {
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        
+        .gallery-card {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(10, 31, 68, 0.1);
+            cursor: pointer;
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-card:hover .gallery-image img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: var(--white);
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-card:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        .gallery-overlay h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .gallery-overlay p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+        
+        .contact {
+            background: var(--light-bg);
+        }
+        
+        .contact-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--yellow);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-item h4 {
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-item p {
+            color: var(--text);
+        }
+        
+        footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 3rem;
+            text-align: center;
+        }
+        
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .tagline {
+            color: var(--yellow);
+            font-weight: 600;
+        }
+        
+        .loading {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--light-bg);
+            border-top-color: var(--yellow);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 1024px) {
+            .hero-container,
+            .about-content,
+            .contact-grid,
+            .detail-card,
+            .rector-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1.5rem;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--navy);
+                padding: 1rem 0;
+                gap: 0;
+                max-height: 0;
+                opacity: 0;
+                overflow: hidden;
+                transition: all 0.3s;
+            }
+            
+            .nav-links.open {
+                max-height: 500px;
+                opacity: 1;
+            }
+            
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+                padding: 0.8rem 0;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .menu-toggle.open span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            
+            .menu-toggle.open span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .menu-toggle.open span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+            
+            section {
+                padding: 4rem 1.5rem;
+            }
+            
+            .hero {
+                padding: 100px 1.5rem 3rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .dynamic-grid,
+            .gallery-container {
+                padding: 0 1.5rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .page-hero h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        .text-center { text-align: center; }
+        .mt-2 { margin-top: 2rem; }
+        .mt-4 { margin-top: 4rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .hidden { display: none; }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--yellow);
+            color: var(--navy);
+            padding: 8px;
+            text-decoration: none;
+            z-index: 10001;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        .error-message {
+            background: #fee;
+            color: var(--danger);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--danger);
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <nav id="nav" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <a href="#home" class="logo" aria-label="St. Joseph's College Home">
+                <div class="logo-icon">
+                    <img src="https://sjcnugegoda.com/images/logo.png" alt="SJC Logo">
+                </div>
+                <div class="logo-text">
+                    <h1>St. Joseph's College</h1>
+                    <p>NUGEGODA • EST. 1953</p>
+                </div>
+            </a>
+
+            <ul class="nav-links" role="list">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#academics">Academics</a></li>
+                <li><a href="#staff">Staff</a></li>
+                <li><a href="#sports">Sports</a></li>
+                <li><a href="#associations">Associations</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="https://sjcnugegoda.com" class="portal-btn">Student Portal</a></li>
+            </ul>
+            <button class="menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main id="app-content" role="main">
+        <div class="loading">
+            <div class="spinner" role="status" aria-label="Loading"></div>
+            <p style="color: var(--navy); font-weight: 600;">Loading St. Joseph's College...</p>
+        </div>
+    </main>
+
+    <footer role="contentinfo">
+        <p>&copy; 2025 St. Joseph's College, Nugegoda. All Rights Reserved.</p>
+        <p class="tagline">Excellence in Catholic Education Since 1953</p>
+ <p style="margin-top: 1rem; font-size: 0.9rem; color: rgba(255, 255, 255, 0.6);">Made by <a href="https://sanija.one" style="color: var(--yellow); text-decoration: none; font-weight: 500;">Sanija Manhiru</a></p>
+</footer>
+
+
+    <div id="modal-container" role="dialog" aria-modal="true" aria-hidden="true"></div>
+
+    <script>
+        const API_BASE_URL = window.location.origin;
+        const appContent = document.getElementById('app-content');
+        const modalContainer = document.getElementById('modal-container');
+        const nav = document.getElementById('nav');
+        let DATABASE = {};
+
+        // Improved data fetching with error handling
+        async function fetchData() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/data`);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                DATABASE = await response.json();
+                console.log("Data loaded successfully");
+                router();
+            } catch (error) {
+                console.error("Fetch Error:", error);
+                showErrorState(error.message);
+            }
+        }
+
+        function showErrorState(message) {
+            appContent.innerHTML = `
+                <div class="loading" style="padding-top: 150px;">
+                    <h2 style="color: var(--danger);">Connection Error</h2>
+                    <p class="error-message">${message}</p>
+                    <p style="color: var(--text-light); margin-top: 1rem;">Please ensure the backend server is running.</p>
+                    <button onclick="fetchData()" class="btn-primary" style="margin-top: 2rem;">Retry</button>
+                </div>
+            `;
+        }
+        
+        function setupEventListeners() {
+            window.addEventListener('hashchange', router);
+            
+            const menuToggle = document.querySelector('.menu-toggle');
+            menuToggle.addEventListener('click', toggleMobileMenu);
+            
+            window.addEventListener('scroll', handleScroll);
+            setupSmoothScrolling();
+        }
+
+        function handleScroll() {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchData();
+            setupEventListeners();
+        });
+
+        function router() {
+            if (Object.keys(DATABASE).length === 0) return;
+            
+            const hash = window.location.hash.substring(1) || 'home';
+            const [route, id] = hash.split('/');
+
+            updateActiveNavLink(route);
+            closeMobileMenuIfOpen();
+
+            if (route === 'staff' && id) {
+                renderDetailPage('staff', id);
+            } else if (route === 'sports' && id) {
+                renderDetailPage('sports', id);
+            } else if (route === 'associations' && id) {
+                renderDetailPage('associations', id);
+            } else if (route === 'staff' || route === 'sports' || route === 'associations') {
+                renderIndexPage(route);
+            } else {
+                renderHomePage();
+            }
+
+            if (!document.getElementById(route)) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function updateActiveNavLink(route) {
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                a.classList.remove('active');
+                const href = a.getAttribute('href').substring(1);
+                if (href === route || (href === 'home' && !route)) {
+                    a.classList.add('active');
+                }
+            });
+        }
+
+        function closeMobileMenuIfOpen() {
+            if (window.innerWidth <= 768) {
+                const navLinks = document.querySelector('.nav-links');
+                if (navLinks.classList.contains('open')) {
+                    toggleMobileMenu();
+                }
+            }
+        }
+
+        function resolveSrc(src, fallback) {
+            if (!src) return fallback;
+            if (src.startsWith('http') || src.startsWith('data:')) return src;
+            if (src.startsWith('/static/')) return `${API_BASE_URL}${src}`;
+            return fallback;
+        }
+
+        function renderHomePage() {
+            const latestPhotos = (DATABASE.gallery || []).filter(item => item.is_latest === true);
+            const placeholderGallery = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23f8f9fc" width="400" height="300"/%3E%3Ctext x="50%25" y="50%25" text-anchor="middle" fill="%236c757d" font-size="20"%3EImage%3C/text%3E%3C/svg%3E';
+
+            const latestGalleryHtml = latestPhotos.map(item => `
+                <div class="gallery-item" data-category="${item.category}">
+                    <a href="#gallery" class="gallery-card">
+                        <div class="gallery-image">
+                            <img src="${resolveSrc(item.main_src, placeholderGallery)}" alt="${item.title}" loading="lazy">
+                        </div>
+                        <div class="gallery-overlay">
+                            <h4>${item.title}</h4>
+                            <p>${item.date} (${item.category.toUpperCase()})</p>
+                        </div>
+                    </a>
+                </div>
+            `).join('');
+
+            appContent.innerHTML = `
+                <section class="hero" id="home">
+                    <div class="hero-bg">
+                        <img src="static/hero-bg.jpg" alt="St. Joseph's College Campus View" loading="lazy">
+                    </div>
+                    <div class="hero-container">
+                        <div class="hero-content">
+                            <span class="section-badge">Excellence in Catholic Education Since 1953</span>
+                            <h1>Welcome to <span style="color: var(--yellow);">St. Joseph's College</span> Nugegoda</h1>
+                            <p>Empowering young minds through holistic education grounded in Faith, Knowledge, Virtue, and Service.</p>
+                            <div class="hero-buttons">
+                                <a href="#about" class="btn-primary">Discover Our Legacy</a>
+                                <a href="#contact" class="btn-secondary">Get in Touch</a>
+                            </div>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="hero-stats">
+                                <div class="stat-box">
+                                    <h3>70+</h3>
+                                    <p>Years of Excellence</p>
+                                </div>
+                                <div class="stat-box">
+                                    <h3>${(DATABASE.staff || []).length}+</h3>
+                                    <p>Expert Teachers</p>
+                                </div>
+                                <div class="stat-box">
+                                    <h3>${((DATABASE.sports || []).length + (DATABASE.associations || []).length)}+</h3>
+                                    <p>Sports & Clubs</p>
+                                </div>
+                                <div class="stat-box">
+                                    <h3>1,500+</h3>
+                                    <p>Students Enrolled</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="vision-mission" id="vision">
+                    <div class="vm-container">
+                        <div class="section-header">
+                            <span class="section-badge">Our Direction</span>
+                            <h2>Vision & Mission</h2>
+                            <p>Guiding principles that shape our educational philosophy</p>
+                        </div>
+                        <div class="vm-grid">
+                            <div class="vm-card">
+                                <h3>Our Vision</h3>
+                                <p>Our Vision is to develop the whole person, through growth in Faith, Knowledge, Virtue and Service.</p>
+                            </div>
+                            <div class="vm-card">
+                                <h3>Our Mission</h3>
+                                <p>We encourage students to achieve excellence, Intellectually, Emotionally, Physically and above all Spiritually within a Catholic environment.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="rector" id="rector">
+                    <div class="section-header">
+                        <span class="section-badge">Leadership</span>
+                        <h2>Message from the Rector</h2>
+                        <p>Guiding our students toward holistic development</p>
+                    </div>
+                    <div class="rector-content">
+                        <div class="rector-image">
+                            <img src="static/FrLakmin.jpeg" alt="Rev. Fr. Lakmin Prasanga Silva, Rector" loading="lazy">
+                        </div>
+                        <div class="rector-text">
+                            <h3>Rev. Fr. Lakmin Prasanga Silva</h3>
+                            <p class="title">Rector</p>
+                            <p>Going by our vision statement we strive towards developing a whole person who would grow in Faith, Knowledge, Virtue and Service.</p>
+                            <p>Our Catholic atmosphere provides ideal ground for our Josephians to bloom with freedom and responsibility thus fashioned to be mature and integral individuals.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="board">
+                    <div class="section-header">
+                        <span class="section-badge">Our Team</span>
+                        <h2>Board of Administration</h2>
+                        <p>Dedicated leaders committed to educational excellence</p>
+                    </div>
+                    <div class="board-grid">
+                        <div class="board-member">
+                            <div class="board-member-image">
+                                <img src="static/FrLakmin.jpeg" alt="Rev. Fr. Lakmin Prasanga Silva" loading="lazy">
+                            </div>
+                            <h3>Rev. Fr. Lakmin Prasanga Silva</h3>
+                            <p>Rector</p>
+                        </div>
+                        <div class="board-member">
+                            <div class="board-member-image">
+                                <img src="static/image2.png" alt="Rev. Fr. Nadeeka Manchanayake" loading="lazy">
+                            </div>
+                            <h3>Rev. Fr. Nadeeka Manchanayake</h3>
+                            <p>Vice Rector</p>
+                        </div>
+                        <div class="board-member">
+                            <div class="board-member-image">
+                                
+                            </div>
+                            <h3>Rev. Fr. Sudath Nirmal</h3>
+                            <p>Priest-in-charge of Sports</p>
+                        </div>
+                
+                    </div>
+                </section>
+                
+                <section class="about" id="about">
+                    <div class="section-header">
+                        <span class="section-badge">Our Story</span>
+                        <h2>About St. Joseph's College</h2>
+                        <p>A legacy of excellence in Catholic education</p>
+                    </div>
+                    <div class="about-content">
+                        <div class="about-text">
+                            <h3>Building Character, Inspiring Excellence</h3>
+                            <p>Founded in 1953 by the Marist Brothers, St. Joseph's College Nugegoda has been a beacon of Catholic education in Sri Lanka for over seven decades.</p>
+                            <p>We provide a comprehensive education that balances academic rigor with character development, preparing students to become responsible citizens and future leaders.</p>
+                            <p>At St. Joseph's, we believe in developing the whole person - intellectually, spiritually, physically, and socially.</p>
+                        </div>
+                        <div class="about-image">
+                            <img src="static/bg.jpg" alt="St. Joseph's College Building" loading="lazy">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="features" id="academics">
+                    <div class="section-header">
+                        <span class="section-badge">What We Offer</span>
+                        <h2>Academic Excellence & Beyond</h2>
+                        <p>Comprehensive programs designed for holistic development</p>
+                    </div>
+                    <div class="features-grid">
+                        <a href="#staff" class="feature-card">
+                            <div class="feature-icon">👨‍🏫</div>
+                            <h3>Expert Teaching Staff</h3>
+                            <p>Highly qualified and experienced educators dedicated to student success and personal growth.</p>
+                            <span class="card-cta">View Directory</span>
+                        </a>
+                        <a href="#sports" class="feature-card">
+                            <div class="feature-icon">🏆</div>
+                            <h3>Sports Excellence</h3>
+                            <p>Championship-winning athletic programs with professional coaching and top-tier facilities.</p>
+                            <span class="card-cta">Explore Sports</span>
+                        </a>
+                        <a href="#associations" class="feature-card">
+                            <div class="feature-icon">🎭</div>
+                            <h3>Student Associations</h3>
+                            <p>Diverse clubs and societies fostering leadership, creativity, and community engagement.</p>
+                            <span class="card-cta">View Clubs</span>
+                        </a>
+                        <div class="feature-card" style="cursor: default;">
+                            <div class="feature-icon">💻</div>
+                            <h3>Smart Classrooms</h3>
+                            <p>Technology-integrated learning spaces with modern equipment and digital resources.</p>
+                        </div>
+                        <div class="feature-card" style="cursor: default;">
+                            <div class="feature-icon">📚</div>
+                            <h3>Rich Library Resources</h3>
+                            <p>Extensive collection of books, digital resources, and research materials for academic exploration.</p>
+                        </div>
+                        <div class="feature-card" style="cursor: default;">
+                            <div class="feature-icon">🔬</div>
+                            <h3>Science Laboratories</h3>
+                            <p>State-of-the-art labs for Physics, Chemistry, and Biology with modern equipment.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="gallery" id="gallery">
+                    <div class="section-header">
+                        <span class="section-badge">Memories</span>
+                        <h2>Photo Gallery</h2>
+                        <p>Capturing moments of excellence and joy</p>
+                    </div>
+                    <div class="gallery-container">
+                        <div class="gallery-filters">
+                            <button class="filter-btn active" data-filter="all">All Events</button>
+                            <button class="filter-btn" data-filter="school">School Events</button>
+                            <button class="filter-btn" data-filter="sports">Sports</button>
+                        </div>
+                        <div class="gallery-grid" id="gallery-grid"></div>
+                    </div>
+                </section>
+
+                <section class="contact" id="contact">
+                    <div class="section-header">
+                        <span class="section-badge">Get in Touch</span>
+                        <h2>Contact Us</h2>
+                        <p>We'd love to hear from you</p>
+                    </div>
+                    <div class="contact-grid">
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <div class="contact-icon">📍</div>
+                                <div>
+                                    <h4>Address</h4>
+                                    <p>7th Mile Post, Subadraram Road, Nugegoda<br>Sri Lanka</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">📞</div>
+                                <div>
+                                    <h4>Phone</h4>
+                                    <p>+94 11 2821 863</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">✉️</div>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>josephnugegoda@gmail.com</p>
+                                </div>
+                            </div>
+                          
+                        </div>
+                        <div class="about-image">
+                            <img src="static/image.png" alt="Location map" loading="lazy">
+                        </div>
+                    </div>
+                </section>
+            `;
+
+            renderGallery();
+            setupGalleryFilters();
+        }
+
+        function renderIndexPage(type) {
+            const config = {
+                staff: {
+                    title: 'Our Expert Teaching Staff',
+                    description: 'Meet our dedicated educators committed to excellence',
+                    emoji: '👨‍🏫'
+                },
+                sports: {
+                    title: 'Sports & Athletics',
+                    description: 'Championship teams and athletic excellence',
+                    emoji: '🏆'
+                },
+                associations: {
+                    title: 'Student Associations',
+                    description: 'Clubs and societies for every interest',
+                    emoji: '🎯'
+                }
+            };
+
+            const data = DATABASE[type] || [];
+            const placeholder = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="400"%3E%3Crect fill="%23f8f9fc" width="400" height="400"/%3E%3Ctext x="50%25" y="50%25" text-anchor="middle" fill="%236c757d" font-size="20"%3EProfile%3C/text%3E%3C/svg%3E';
+
+            const cardsHtml = data.map(item => `
+                <a href="#${type}/${item.id}" class="dynamic-card">
+                    <div class="dynamic-card-image" style="background: ${type === 'staff' ? '#F8F9FC' : 'linear-gradient(135deg, var(--navy-light), var(--navy))'};">
+                        ${type === 'staff' 
+                            ? `<img src="${resolveSrc(item.img, placeholder)}" alt="${item.name}" loading="lazy">`
+                            : `<div style="font-size: 5rem; color: var(--yellow);">${item.emoji}</div>`
+                        }
+                    </div>
+                    <div class="dynamic-card-content">
+                        <h4>${item.name}</h4>
+                        <p class="subtitle">${type === 'staff' ? item.position : (item.coach || item.patron)}</p>
+                        <p style="margin-top: 1rem; color: var(--navy); font-weight: 600;">View Profile</p>
+                    </div>
+                </a>
+            `).join('');
+
+            appContent.innerHTML = `
+                <div class="dynamic-page">
+                    <div class="page-hero">
+                        <div class="section-header">
+                            <span class="section-badge" style="background: rgba(255, 184, 0, 0.2);">${config[type].emoji} Explore</span>
+                            <h2>${config[type].title}</h2>
+                            <p style="color: rgba(255, 255, 255, 0.8);">${config[type].description}</p>
+                        </div>
+                    </div>
+                    <div class="dynamic-grid">${cardsHtml}</div>
+                </div>
+            `;
+        }
+
+        function renderDetailPage(type, id) {
+            const data = (DATABASE[type] || []).find(item => item.id === id);
+            
+            if (!data) {
+                appContent.innerHTML = `
+                    <div class="dynamic-page" style="padding: 10rem 3rem; text-align: center;">
+                        <h2 style="color: var(--danger); margin-bottom: 1rem;">404 - Not Found</h2>
+                        <p style="color: var(--text-light); margin-bottom: 2rem;">The requested profile could not be found.</p>
+                        <a href="#home" class="btn-primary">Return Home</a>
+                    </div>
+                `;
+                return;
+            }
+
+            const relatedGallery = (DATABASE.gallery || []).filter(img => img.related_id === id);
+            const placeholderGallery = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23f8f9fc" width="400" height="300"/%3E%3Ctext x="50%25" y="50%25" text-anchor="middle" fill="%236c757d" font-size="20"%3EImage%3C/text%3E%3C/svg%3E';
+            const placeholderProfile = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="400"%3E%3Crect fill="%23f8f9fc" width="400" height="400"/%3E%3Ctext x="50%25" y="50%25" text-anchor="middle" fill="%236c757d" font-size="20"%3EProfile%3C/text%3E%3C/svg%3E';
+
+            let infoHtml = '';
+            let subtitle = '';
+
+            if (type === 'staff') {
+                subtitle = data.position;
+                infoHtml = `
+                    <p style="font-size: 1.05rem; color: var(--text); margin-bottom: 1.5rem;">
+                        <strong>Subject Specialization:</strong> ${data.subject}
+                    </p>
+                    <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text);">${data.bio}</p>
+                `;
+            } else if (type === 'sports') {
+                subtitle = `Coach: ${data.coach}`;
+                infoHtml = `<p style="font-size: 1.05rem; line-height: 1.8; color: var(--text);">${data.description}</p>`;
+            } else if (type === 'associations') {
+                subtitle = `Patron: ${data.patron}`;
+                infoHtml = `
+                    <p style="font-size: 1.05rem; color: var(--text); margin-bottom: 1.5rem;">
+                        <strong>Focus:</strong> ${data.focus}
+                    </p>
+                    <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text);">${data.description}</p>
+                `;
+            }
+
+            appContent.innerHTML = `
+                <div class="dynamic-page" style="padding-bottom: 6rem; background: var(--light-bg);">
+                    <div class="page-hero">
+                        <div class="section-header">
+                            <h2>${data.emoji || ''} ${data.name}</h2>
+                            <p style="color: rgba(255, 255, 255, 0.8);">${subtitle}</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-page-content">
+                        <div class="detail-card">
+                            <div class="detail-image">
+                                <img src="${resolveSrc(data.img, placeholderProfile)}" alt="${data.name}" loading="lazy">
+                            </div>
+                            <div class="detail-description">
+                                <h3>${data.name}</h3>
+                                <p class="section-badge" style="background: var(--yellow); color: var(--navy); display: inline-block;">${subtitle}</p>
+                                <div style="margin-top: 2rem;">${infoHtml}</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 4rem;">
+                            <h3 style="margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 3px solid var(--yellow); color: var(--navy);">
+                                Photo Gallery (${relatedGallery.length})
+                            </h3>
+                            <div class="gallery-grid">
+                                ${relatedGallery.length > 0 ? relatedGallery.map(img => `
+                                    <div class="gallery-item">
+                                        <div class="gallery-card">
+                                            <div class="gallery-image">
+                                                <img src="${resolveSrc(img.main_src, placeholderGallery)}" alt="${img.title}" loading="lazy">
+                                            </div>
+                                            <div class="gallery-overlay">
+                                                <h4>${img.title}</h4>
+                                                <p>${img.date}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('') : `
+                                    <p style="grid-column: 1 / -1; text-align: center; color: var(--text-light); padding: 3rem;">
+                                        No photos available yet.
+                                    </p>
+                                `}
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <a href="#${type}" class="btn-secondary" style="display: inline-block; color: var(--navy); border-color: var(--navy);">
+                                Back to ${type.charAt(0).toUpperCase() + type.slice(1)}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderGallery(filter = 'all') {
+            const galleryGrid = document.getElementById('gallery-grid');
+            if (!galleryGrid) return;
+
+            const placeholder = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23f8f9fc" width="400" height="300"/%3E%3Ctext x="50%25" y="50%25" text-anchor="middle" fill="%236c757d" font-size="20"%3EImage%3C/text%3E%3C/svg%3E';
+            const filteredGallery = (DATABASE.gallery || []).filter(item => filter === 'all' || item.category === filter);
+
+            const galleryHtml = filteredGallery.map(item => `
+                <div class="gallery-item" data-category="${item.category}">
+                    <div class="gallery-card">
+                        <div class="gallery-image">
+                            <img src="${resolveSrc(item.main_src, placeholder)}" alt="${item.title}" loading="lazy">
+                        </div>
+                        <div class="gallery-overlay">
+                            <h4>${item.title}</h4>
+                            <p>${item.date}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            galleryGrid.innerHTML = galleryHtml;
+        }
+
+        function setupGalleryFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    const filter = btn.getAttribute('data-filter');
+                    renderGallery(filter);
+                });
+            });
+        }
+
+        function setupSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    
+                    if (href.startsWith('#') && !href.includes('/')) {
+                        const targetId = href.substring(1);
+                        const target = document.getElementById(targetId);
+                        
+                        if (target) {
+                            e.preventDefault();
+                            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }
+                });
+            });
+        }
+
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            const menuToggle = document.querySelector('.menu-toggle');
+            const isOpen = navLinks.classList.toggle('open');
+            menuToggle.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', isOpen);
+        }
+
+        function showCustomModal(message, type = 'info') {
+            const existingModal = document.getElementById('custom-modal');
+            if (existingModal) existingModal.remove();
+
+            const modalHtml = `
+                <div id="custom-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 10000; animation: fadeIn 0.3s ease-out;">
+                    <div style="background: white; padding: 2rem; border-radius: 15px; max-width: 400px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                        <h4 style="color: var(--navy); margin-bottom: 1rem;">${type === 'error' ? 'Error' : 'Notification'}</h4>
+                        <p style="margin-bottom: 1.5rem; color: var(--text);">${message}</p>
+                        <button onclick="document.getElementById('custom-modal').remove()" class="btn-primary" style="border: none; cursor: pointer;">OK</button>
+                    </div>
+                </div>
+            `;
+            modalContainer.insertAdjacentHTML('beforeend', modalHtml);
+            modalContainer.setAttribute('aria-hidden', 'false');
+        }
+
+        // Performance optimization: Debounce scroll events
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Lazy loading images
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        if (img.dataset.src) {
+                            img.src = img.dataset.src;
+                            img.removeAttribute('data-src');
+                            observer.unobserve(img);
+                        }
+                    }
+                });
+            });
+
+            window.observeImages = () => {
+                document.querySelectorAll('img[data-src]').forEach(img => {
+                    imageObserver.observe(img);
+                });
+            };
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+{
+    "staff": [
+        {
+            "id": "stf-4dffbb96",
+            "name": "Rev. Fr. Lakmin Silva",
+            "position": "Rector",
+            "subject": "Leadership & Theology",
+            "bio": "Guiding our college with a vision focused on faith, knowledge, virtue, and service...",
+            "img": "https://stjosephscollegenugegoda.lk/FrLakmin.jpeg"
+        },
+        {
+            "name": "Rev.Fr. Nadeeka Manchanayaka",
+            "position": "Vice Rector",
+            "subject": "Administration",
+            "img": "https://scj.com",
+            "bio": "Sample data",
+            "id": "sta-379ed9ea"
+        }
+    ],
+    "sports": [
+        {
+            "id": "cricket",
+            "name": "Cricket",
+            "emoji": "\ud83c\udfcf",
+            "coach": "Mr.",
+            "description": "Cricket is our flagship sport, fostering discipline and competitive spirit.",
+            "img": "https://placehold.co/600x400/27ae60/ffffff?text=Cricket+Team"
+        },
+        {
+            "id": "basketball",
+            "name": "Basketball",
+            "emoji": "\ud83c\udfc0",
+            "coach": "Mrs. Trilishiya Nayani Kumari",
+            "description": "The basketball program promotes teamwork, speed, and strategic thinking on the court.",
+            "img": "https://placehold.co/600x400/e67e22/ffffff?text=Basketball+Game"
+        }
+    ],
+    "associations": [
+        {
+            "id": "media",
+            "name": "Media Unit",
+            "emoji": "\ud83c\udfa5",
+            "patron": "Mr. W.D. Pushpasiri",
+            "focus": "College Journalism, Photography & Video Production",
+            "description": "The Media Unit is responsible for documenting all college events...",
+            "img": "https://placehold.co/600x400/9b59b6/ffffff?text=Media+Unit"
+        },
+        {
+            "name": "English Literary Association",
+            "emoji": "\ud83c\udfad",
+            "patron": "Mr. Zohan Anushka",
+            "focus": "Improving student's literary skills",
+            "img": "https://scj.com",
+            "description": "sample",
+            "id": "ass-ed6e4fff"
+        }
+    ],
+    "gallery": [
+        {
+            "id": "img-0aff8a5e",
+            "title": "Kite Festival",
+            "category": "school",
+            "main_src": "https://scontent.fcmb4-2.fna.fbcdn.net/v/t39.30808-6/548200186_1586425429387843_6681585561096026900_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHcgvlmYD03Vjl093Cjjj1uw-czFzBn_47D5zMXMGf_jnkDYpFGTRe26zH1EOCw5kas1MxkA9eH-7cZCiX-WNv7&_nc_ohc=FGgbcWPbLc0Q7kNvwGbsHrH&_nc_oc=Adl9SSQ4zgX3CG96tdhzBrLsIdRI1KfSem8Ke0HAyCqF4rZibVZujUBXDW-oPN_crH0&_nc_zt=23&_nc_ht=scontent.fcmb4-2.fna&_nc_gid=OE-U-z6naMF0Pll-iZCgSw&oh=00_AfdPwWptGPu4H2BxmDkfg425nWfjoeURq3qTkCPtbXQ1uA&oe=68E9AC10",
+            "date": "2023-04",
+            "related_id": "",
+            "additional_srcs": [],
+            "nrrd_src": null,
+            "is_latest": false,
+            "file_uploads": {}
+        },
+        {
+            "id": "img-daccd4fe",
+            "title": "IT Club Workshop",
+            "category": "associations",
+            "main_src": "https://placehold.co/600x400/4B77BE/FFFFFF?text=IT+CLUB+CODING",
+            "date": "2024-03",
+            "related_id": "it",
+            "additional_srcs": [],
+            "nrrd_src": null,
+            "is_latest": false
+        }
+    ]
+}

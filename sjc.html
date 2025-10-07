@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. Joseph's College Nugegoda - Excellence in Catholic Education Since 1953</title>
+    <style>
+
+        /* Mobile Menu Display Styles */
+@media (max-width: 768px) {
+    .nav-links {
+        /* These styles make the hidden list appear as a full-width menu on mobile */
+        flex-direction: column;
+        position: absolute;
+        top: 100%; /* Below the fixed navbar */
+        left: 0;
+        width: 100%;
+        background: var(--navy);
+        padding: 1rem 0;
+        border-top: 1px solid var(--navy-light);
+        text-align: center;
+    }
+    .nav-links li {
+        padding: 0.5rem 0;
+    }
+    .nav-links a {
+        padding: 0.5rem 0; /* Add padding to make links easier to tap */
+        display: block; /* Make the whole link tap-able */
+    }
+}
+
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #0A1F44;
+            --navy-light: #1a3a6b;
+            --yellow: #FFB800;
+            --yellow-light: #FFC933;
+            --white: #ffffff;
+            --light-bg: #f8f9fc;
+            --text: #2c3e50;
+            --text-light: #6c757d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            background: rgba(10, 31, 68, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            padding: 1.2rem 0;
+            box-shadow: 0 2px 30px rgba(10, 31, 68, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav.scrolled {
+            padding: 0.8rem 0;
+            background: rgba(10, 31, 68, 0.98);
+            box-shadow: 0 4px 30px rgba(10, 31, 68, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 3rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .logo-text {
+            color: var(--white);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--yellow);
+            margin-top: -5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--yellow);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--yellow);
+        }
+
+        .portal-btn {
+            background: var(--yellow);
+            color: var(--navy);
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .portal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 184, 0, 0.4);
+        }
+
+/* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background-color: var(--navy); /* Fallback color */
+            background-image: url('hero-bg.jpg'); /* <-- NEW: Your school background image */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        /* NEW: Overlay for the background image */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 31, 68, 0.7); /* Dark semi-transparent overlay */
+            backdrop-filter: blur(5px); /* Add a subtle blur effect */
+            z-index: 0; /* Keep it below the content */
+        }
+
+        /* The existing ::after for grid-flow can stay, but we need to ensure z-index */
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                linear-gradient(90deg, rgba(255,184,0,0.03) 1px, transparent 1px),
+                linear-gradient(0deg, rgba(255,184,0,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: grid-flow 30s linear infinite;
+            z-index: 1; /* Make grid overlay slightly above the blurred image but below text */
+        }
+
+        @keyframes grid-flow {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2; /* <-- IMPORTANT: Ensure content is above overlays */
+        }
+
+        /* ... (rest of your existing .hero-content, .hero-badge, h1, p, .hero-buttons, btn-primary, btn-secondary styles) ... */
+
+        /* Remove the hero-visual styling as it's no longer needed for a direct image */
+        .hero-visual {
+            display: flex; /* Keep for flex-end of stats */
+            flex-direction: column;
+            justify-content: flex-end;
+            position: relative;
+            min-height: 400px; /* Adjust as needed for stat box positioning */
+            animation: slideInRight 1s ease-out;
+            z-index: 2; /* Ensure stats are also above overlays */
+        }
+
+        /* Remove specific image styling for hero-visual img as the image is now background */
+        .hero-visual img.hero-main-img {
+            display: none; /* Hide the img tag, as background image is used */
+        }
+    
+
+        .hero-content {
+            animation: slideInLeft 1s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 184, 0, 0.15);
+            color: var(--yellow);
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 184, 0, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .hero h1 .highlight {
+            color: var(--yellow);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--yellow);
+            color: var(--navy);
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(255, 184, 0, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 184, 0, 0.5);
+            background: var(--yellow-light);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--yellow);
+            background: rgba(255, 184, 0, 0.1);
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: slideInRight 1s ease-out;
+            min-height: 400px; /* Ensure space for the image */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end; /* Push stats to the bottom */
+        }
+
+        /* NEW: Hero Image Styling */
+        .hero-visual img.hero-main-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-radius: 30px;
+            opacity: 0.8;
+            z-index: 0;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            position: relative;
+            z-index: 2; /* Keep stats above the image */
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .stat-box h3 {
+            font-size: 2.5rem;
+            color: var(--yellow);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .stat-box p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 3rem;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: rgba(255, 184, 0, 0.1);
+            color: var(--yellow);
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-header p {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--text);
+        }
+
+        /* UPDATED: About Image Styling */
+        .about-image {
+            position: relative;
+            height: 500px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(10, 31, 68, 0.15);
+            background: none; /* Remove previous gradient background */
+        }
+        .about-image::before,
+        .about-image::after {
+            content: none; /* Remove emoji placeholder */
+        }
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 3rem;
+            background: var(--light-bg);
+        }
+
+        .features-grid {
+            max-width: 1400px;
+            margin: 3rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 25px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(10, 31, 68, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--yellow) 0%, var(--yellow-light) 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(10, 31, 68, 0.12);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(255, 184, 0, 0.1) 0%, rgba(255, 184, 0, 0.2) 100%);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.4s;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Vision Mission */
+        .vision-mission {
+            padding: 6rem 3rem;
+            background: var(--navy);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vision-mission::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(255, 184, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 184, 0, 0.08) 0%, transparent 50%);
+        }
+
+        .vm-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .vision-mission .section-header h2 {
+            color: var(--white);
+        }
+
+        .vision-mission .section-header p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .vision-mission .section-badge {
+            background: rgba(255, 184, 0, 0.2);
+        }
+
+        .vm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .vm-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            padding: 3.5rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.4s;
+        }
+
+        .vm-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 184, 0, 0.3);
+        }
+
+        .vm-card h3 {
+            font-size: 2rem;
+            color: var(--yellow);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .vm-card p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.15rem;
+            line-height: 1.9;
+        }
+
+        /* Rector Section */
+        .rector {
+            padding: 6rem 3rem;
+            background: var(--white);
+        }
+
+        .rector-content {
+            max-width: 1400px;
+            margin: 3rem auto 0;
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        /* UPDATED: Rector Image Styling */
+        .rector-image {
+            position: relative;
+            height: 450px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(10, 31, 68, 0.15);
+            background: none; /* Remove previous gradient background */
+        }
+        .rector-image::before,
+        .rector-image::after {
+            content: none; /* Remove emoji placeholder */
+        }
+        .rector-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .rector-text {
+            background: var(--light-bg);
+            padding: 3.5rem;
+            border-radius: 30px;
+            border-left: 4px solid var(--yellow);
+        }
+
+        .rector-text h3 {
+            font-size: 2rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .rector-text .title {
+            color: var(--yellow);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .rector-text p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Board Section */
+        .board {
+            padding: 6rem 3rem;
+            background: var(--light-bg);
+        }
+
+        .board-grid {
+            max-width: 1400px;
+            margin: 3rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .board-member {
+            text-align: center;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        /* UPDATED: Board Member Image Styling */
+        .board-member-image {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            background: none; /* Remove previous gradient background */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: 0 10px 40px rgba(10, 31, 68, 0.15);
+            transition: all 0.4s;
+            border: 5px solid var(--yellow);
+            overflow: hidden;
+        }
+
+        .board-member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .portal-btn {
+    /* ... existing styles ... */
+    padding: 0.8rem 1.8rem; /* Slightly larger padding */
+    box-shadow: 0 4px 15px rgba(255, 184, 0, 0.6); /* More prominent shadow */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); /* Added text shadow for pop */
+}
+
+        .board-member:hover .board-member-image {
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px rgba(10, 31, 68, 0.25);
+        }
+
+        .board-member h3 {
+            font-size: 1.4rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .board-member p {
+            color: var(--yellow);
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 6rem 3rem;
+            background: var(--white);
+        }
+
+        .gallery-container {
+            max-width: 1400px;
+            margin: 3rem auto 0;
+        }
+
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 2rem;
+            border: 2px solid var(--navy);
+            background: transparent;
+            color: var(--navy);
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--navy);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(10, 31, 68, 0.2);
+        }
+
+        .filter-btn.active {
+            background: var(--yellow);
+            border-color: var(--yellow);
+            color: var(--navy);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            transition: all 0.4s;
+        }
+
+        .gallery-item.hidden {
+            display: none;
+        }
+
+        .gallery-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(10, 31, 68, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(10, 31, 68, 0.2);
+        }
+
+        /* UPDATED: Gallery Image Styling */
+        .gallery-image {
+            width: 100%;
+            height: 300px;
+            background: none; /* Remove previous gradient background */
+            display: block;
+            overflow: hidden;
+        }
+
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .gallery-card:hover .gallery-image img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(10, 31, 68, 0.95) 0%, transparent 100%);
+            padding: 2rem;
+            transform: translateY(0);
+            transition: all 0.4s;
+        }
+
+        .gallery-card:hover .gallery-overlay {
+            background: linear-gradient(to top, rgba(10, 31, 68, 0.98) 0%, rgba(10, 31, 68, 0.8) 100%);
+        }
+
+        .gallery-overlay h4 {
+            color: var(--white);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .gallery-overlay p {
+            color: var(--yellow);
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 3rem;
+            background: var(--navy);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 184, 0, 0.08) 0%, transparent 50%);
+        }
+
+        .contact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact .section-header h2 {
+            color: var(--white);
+        }
+
+        .contact .section-header p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .contact .section-badge {
+            background: rgba(255, 184, 0, 0.2);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.4s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+
+        .contact-card h3 {
+            color: var(--yellow);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .contact-card p,
+        .contact-card a {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-card a:hover {
+            color: var(--yellow);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: var(--yellow);
+            padding: 4rem;
+            border-radius: 30px;
+            margin-top: 4rem;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(255, 184, 0, 0.3);
+        }
+
+        .newsletter h3 {
+            font-size: 2rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .newsletter p {
+            color: var(--navy);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1.2rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .newsletter-form button {
+            padding: 1.2rem 3rem;
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(10, 31, 68, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 31, 68, 0.98);
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(255, 184, 0, 0.2);
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        footer .tagline {
+            color: var(--yellow);
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--white);
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-container,
+            .about-content,
+            .rector-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .vm-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-container {
+                padding: 0 2rem;
+            }
+
+            .rector-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .about,
+            .features,
+            .vision-mission,
+            .rector,
+            .board,
+            .contact,
+            .gallery {
+                padding: 4rem 1.5rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav id="nav">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-text">
+                    <h1>St. Joseph's College</h1>
+                    <p>Nugegoda • Est. 1953</p>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#academics">Academics</a></li>
+                <li><a href="#vision">Vision & Mission</a></li>
+                <li><a href="#rector">Leadership</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" class="portal-btn">Student Portal</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="hero-badge">✨ Excellence in Catholic Education Since 1953</span>
+                <h1>Welcome to <span class="highlight">St. Joseph's College Nugegoda</span></h1>
+                <p>Through holistic education grounded in Faith, Knowledge, Virtue, and Service, we nurture future leaders who are prepared to face the challenges of tomorrow.</p>
+                <div class="hero-buttons">
+                    <a href="#about" class="btn-primary">Discover Our Legacy →</a>
+                    <a href="#contact" class="btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="bg.jpg" alt="St. Joseph's College main building or student activity" class="hero-main-img" loading="eager">
+                
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <h3>70+</h3>
+                        <p>Years of Excellence</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>1,500+</h3>
+                        <p>Students Enrolled</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>93</h3>
+                        <p>Qualified Educators</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>2</h3>
+                        <p>Language Mediums</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="section-header">
+            <span class="section-badge">🎓 Our Story</span>
+            <h2>About St. Joseph's College</h2>
+            <p>A legacy of excellence in Catholic education for over seven decades</p>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <p>St. Joseph's College, a Catholic private school, was founded in 1953. Located in the heart of Nugegoda, our institution has been a beacon of educational excellence for over 70 years.</p>
+                <p>With approximately 1,500 students and a professionally well-qualified, dedicated, and experienced academic staff of 93, we ensure continuity of academic and personal development for every child.</p>
+                <p>In response to the increasing demand for co-education, St. Joseph's College offers classes in English and Sinhala medium from grades 1 to 13. Advanced-level classes are conducted in the Art and Commerce streams.</p>
+                <p>We are committed to educating the whole child and offer a wide range of extracurricular activities. We aim to ensure that every child has the opportunity to discover their passions, excel in them, and be recognized for their achievements, enabling them to reach their full potential.</p>
+            </div>
+            <div class="about-image">
+                <img src="bg.jpg" alt="Exterior view of St. Joseph's College" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="academics">
+        <div class="section-header">
+            <span class="section-badge">⭐ What We Offer</span>
+            <h2>Academic Excellence & Beyond</h2>
+            <p>Comprehensive programs designed to develop well-rounded individuals</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3>Expert Teaching Staff</h3>
+                <p>Teaching activities are conducted by a panel of approximately 90 skilled and experienced teachers for primary, secondary and advanced level classes, ensuring quality education at every stage.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚽</div>
+                <h3>Sports Excellence</h3>
+                <p>Skilled and experienced sports coaches train in cricket, basketball, swimming, football, badminton, chess, athletics and many other sports, cultivating talented players.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💻</div>
+                <h3>Smart Classrooms</h3>
+                <p>We have already started using smart classroom technology for the teaching process, integrating modern educational tools to enhance learning experiences.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Smart Library</h3>
+                <p>In addition to books, students have been given the opportunity to watch various programs on educational topics through the Internet, expanding their knowledge horizons.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Student Associations</h3>
+                <p>Several different student associations are functioning including English and Sinhala Literary, IT, Commerce, Student Leader, and Scout Associations.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚜️</div>
+                <h3>Cubs/Scouts/Cadet</h3>
+                <p>Participation in Cubs, Scouts and Cadet programs offers an excellent opportunity for students to enhance their character, develop leadership skills and foster good health.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="vision-mission" id="vision">
+        <div class="vm-container">
+            <div class="section-header">
+                <span class="section-badge">🎯 Our Direction</span>
+                <h2>Vision & Mission</h2>
+                <p>Guiding principles that shape our educational philosophy</p>
+            </div>
+            <div class="vm-grid">
+                <div class="vm-card">
+                    <h3>Our Vision</h3>
+                    <p>Our Vision is to develop the whole person, through growth in Faith, Knowledge, Virtue and Service.</p>
+                </div>
+                <div class="vm-card">
+                    <h3>Our Mission</h3>
+                    <p>We encourage students to achieve excellence, Intellectually, Emotionally, Physically and above all Spiritually within a Catholic environment thus enabling them to face the challenges of the 21st century.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="rector" id="rector">
+        <div class="section-header">
+            <span class="section-badge">👔 Leadership</span>
+            <h2>Message from the Rector</h2>
+            <p>Guiding our students toward holistic development</p>
+        </div>
+        <div class="rector-content">
+            <div class="rector-image">
+                <img src="FrLakmin.jpeg" alt="Portrait of Rev. Fr. Lakmin Prasanga Silva, Rector" loading="lazy">
+            </div>
+            <div class="rector-text">
+                <h3>Rev. Fr. Lakmin Prasanga Silva</h3>
+                <p class="title">Rector</p>
+                <p>Going by our vision statement we strive towards developing a whole person who would grow in Faith, Knowledge, Virtue and Service. To build this total person we persuade our students to achieve excellence intellectually, emotionally, physically and above all spiritually.</p>
+                <p>Our Catholic atmosphere provides ideal ground for our Josephians to bloom with freedom and responsibility thus fashioned to be mature and integral individuals.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="board">
+        <div class="section-header">
+            <span class="section-badge">👥 Our Team</span>
+            <h2>Board of Administration</h2>
+            <p>Dedicated leaders committed to educational excellence</p>
+        </div>
+        <div class="board-grid">
+            <div class="board-member">
+                <div class="board-member-image">
+                    <img src="FrLakmin.jpeg" alt="Portrait of Rev. Fr. Lakmin Prasanga Silva">
+                </div>
+                <h3>Rev. Fr. Lakmin Prasanga Silva</h3>
+                <p>Rector</p>
+            </div>
+            <div class="board-member">
+                <div class="board-member-image">
+                    <img src="image.png" alt="Portrait of Rev. Fr. Nadeeka Manchanayake">
+                </div>
+                <h3>Rev. Fr. Nadeeka Manchanayake</h3>
+                <p>Vice Rector</p>
+            </div>
+            <div class="board-member">
+                <div class="board-member-image">
+                    <img src="[YOUR_HEAD_OF_PRIMARY_PORTRAIT_URL_HERE]" alt="Portrait of Rev. Fr. Sudath Nirmal">
+                </div>
+                <h3>Rev. Fr. Sudath Nirmal</h3>
+                <p>Head of Primary</p>
+            </div>
+            <div class="board-member">
+                <div class="board-member-image">
+                    <img src="[YOUR_STAFF_GENERIC_IMAGE_URL_HERE]" alt="Generic image representing the Teaching Staff">
+                </div>
+                <h3>Teaching Staff</h3>
+                <p>Academic Excellence Team</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <div class="section-header">
+            <span class="section-badge">📸 Memories</span>
+            <h2>Photo Gallery</h2>
+            <p>Capturing special moments and celebrating achievements at St. Joseph's College</p>
+        </div>
+        <div class="gallery-container">
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">All Events</button>
+                <button class="filter-btn" data-filter="school">School Events</button>
+                <button class="filter-btn" data-filter="sports">Sports</button>
+                <button class="filter-btn" data-filter="occasions">Special Occasions</button>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item" data-category="school">
+                    <div class="gallery-card">
+                        <div class="gallery-image">
+                            <img src="https://scontent.fcmb4-2.fna.fbcdn.net/v/t39.30808-6/548200186_1586425429387843_6681585561096026900_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHcgvlmYD03Vjl093Cjjj1uw-czFzBn_47D5zMXMGf_jnkDYpFGTRe26zH1EOCw5kas1MxkA9eH-7cZCiX-WNv7&_nc_ohc=NzobVgY9PhwQ7kNvwFuubRi&_nc_oc=Admu4IYYss4u17riiDH_6zRcxtMgL9YPWd5E5On2Wtp-23EhgzbnjrNNI7CNbs5krRo&_nc_zt=23&_nc_ht=scontent.fcmb4-2.fna&_nc_gid=nfkOunMQMz3pLHFObaNXfw&oh=00_AfZyiOH5L6XYa8CywplxrLzW2cCm4Uhl2kTKi30ZsFd0Mw&oe=68E31490" alt="Students celebrating academic excellence">
+                        </div>
+                        <div class="gallery-overlay">
+                            <h4>Kite Festival</h4>
+                            <p>Making the skies colourful</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="sports">
+                    <div class="gallery-card">
+                        <div class="gallery-image">
+                            <img src="https://scontent.fcmb11-1.fna.fbcdn.net/v/t39.30808-6/490428395_1451888666174854_7992564843893479564_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFjUMjdU2vj81g0dWAr0PeLzZanmUmwI1_NlqeZSbAjX_dU2vUv_g0rNnjKDwCuDN4V4vJKOWq0TzS0bOAZ5wJ0&_nc_ohc=foW3CmtPBMEQ7kNvwG7c0Id&_nc_oc=AdnUL2Sjqzrb3OR-Qj7may0gj2LvEynnMDWuCDXpwSO1mBorKWEA5pDlvH5RnGZNX9c&_nc_zt=23&_nc_ht=scontent.fcmb11-1.fna&_nc_gid=hhWj1bT01mjRNaW3yBSl6A&oh=00_AfbcKZVsH290c1Cxxy4At-GpapMJuzkNF-6wZitU-Fyrtw&oe=68E32E36" alt="Annual athletics meet">
+                        </div>
+                        <div class="gallery-overlay">
+                            <h4>Sports Meet</h4>
+                            <p>Annual athletics meet</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="occasions">
+                    <div class="gallery-card">
+                        <div class="gallery-image">
+                            <img src="https://scontent.fcmb4-2.fna.fbcdn.net/v/t39.30808-6/494283604_1476845583679162_4540767200407095599_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEFxdUZMA6OeyakkWoyUViI7VR6Kqdof0TtVHoqp2h_RMtVg4nEzA66hunV6wzIX_MEwKIHjbn5AUDtJ8PqSlS1&_nc_ohc=LTYB7jRoqN0Q7kNvwFIOk0a&_nc_oc=AdlH1rvLFbWG5TyRVaIzQs1F1UArFl8Y0xb3XwuT-EGYpAnP5hSvRDpzQtQHVn7sa_I&_nc_zt=23&_nc_ht=scontent.fcmb4-2.fna&_nc_gid=dXix6MpmcfC492bVGQFxtw&oh=00_AfauRu_Cz1iLtJFUVtox4lk0gP8h-HC6HAhe1DwJSeMd3A&oe=68E31E89" alt="Recognizing excellence at prize giving">
+                        </div>
+                        <div class="gallery-overlay">
+                            <h4>Prefects' Investiture</h4>
+                            <p>Recognizing excellence</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="school">
+                    <div class="gallery-card">
+                        <div class="gallery-image">
+                            <img src="https://scontent.fcmb11-1.fna.fbcdn.net/v/t39.30808-6/495575646_1478118473551873_3918533297133308951_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGhIeh-PT4jSvSvlTadnZqfiiffWSzkrl-KJ99ZLOSuX75p-VH7yGXCLPuwt4KpQ8uxcVeCZ4QGB3ioeuapujRC&_nc_ohc=Osx0IacOB4EQ7kNvwEFK_sc&_nc_oc=AdlPv3YIzuWlc1CYvJRE9hySzUN3pjNiOtEtJ4NxVlB1f1nhrUHwa91XzSLHy9yD2Kw&_nc_zt=23&_nc_ht=scontent.fcmb11-1.fna&_nc_gid=WH6S1Ux3gRVO1spr7sfPRg&oh=00_AfZt2OAGVnNeAeizPGtSkfNawSWv3nOmmmh0ZkSBwBuduA&oe=68E31DC0" alt="Smart library launch event">
+                        </div>
+                        <div class="gallery-overlay">
+                            <h4>Awurudu Celebration</h4>
+                            <p>Protecting Tradition</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="sports">
+                    <div class="gallery-card">
+                        <div class="gallery-image">
+                            <img src="https://scontent.fcmb11-1.fna.fbcdn.net/v/t39.30808-6/511013737_1515196129844107_3553531040097483667_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEXHzmjl2jXZgbPJLNqRBPRC6I2bdZBN30LojZt1kE3fZqphme7ulytGaZOlY8IkyyEapWQpNiv7zgrRsFCK9It&_nc_ohc=cHg3J8ZYY_0Q7kNvwFE_wNB&_nc_oc=Adnek-uBGew8Lnm6nN23nFnS-y2-UPLVpFFbWeQFhVXSCTxoBUeQsXvTKSOC7jTiw6A&_nc_zt=23&_nc_ht=scontent.fcmb11-1.fna&_nc_gid=8kzekQHcksBdLIuaSGjLxw&oh=00_AfYb7ayFRrg7bfa8l7E1-3538Szuip7rrDhiFg2lHI9peQ&oe=68E31460" alt="Inter-house basketball championship">
+                        </div>
+                        <div class="gallery-overlay">
+                            <h4>Singithi Scouts Badge Investiture</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="occasions">
+                    <div class="gallery-card">
+                        <div class="gallery-image">
+                            <img src="https://scontent.fcmb11-1.fna.fbcdn.net/v/t39.30808-6/488224030_1445653403465047_267620888989772677_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGLxzyqOoDeMtu9DFI8vaWNeoA4W6IHCbZ6gDhbogcJtvO-lAd44TFaD5ylmC3ULIWhFPIjmgE8uNglEEc3wzfa&_nc_ohc=od4KqZObsygQ7kNvwFVumwW&_nc_oc=AdnGwIXXnHD-MxY3S9vrWn8fmLDs3KeCNXYn3LeLOtP-3qjHueu1Z6oTIoMQQ54hh2Y&_nc_zt=23&_nc_ht=scontent.fcmb11-1.fna&_nc_gid=wFD-YwjkyagIHXn5EtrDgQ&oh=00_AfZ5o2YoSs6Zgrlgzpz8lzTtvvBAT_m-Rr1ftjGTzMJlMA&oe=68E308AF" alt="Annual stage drama production">
+                        </div>
+                        <div class="gallery-overlay">
+                            <h4>Celebration of father rector's Birthday</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="section-header">
+                <span class="section-badge">📞 Get In Touch</span>
+                <h2>Contact Us</h2>
+                <p>We'd love to hear from you. Reach out to us anytime.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Location</h3>
+                    <p>7th Mile Post<br>Nugegoda, Sri Lanka</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email</h3>
+                    <a href="mailto:josephnugegoda@gmail.com">josephnugegoda@gmail.com</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Phone</h3>
+                    <a href="tel:+94112821863">+94 11 2821 863</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 St. Joseph's College, Nugegoda. All Rights Reserved.</p>
+        <p class="tagline">Excellence in Catholic Education Since 1953</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">Designed by Sanija Manhiru</p>
+    </footer>
+
+    <script>
+        // Navigation scroll effect
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Gallery filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.classList.remove('hidden');
+                        item.style.animation = 'fadeInUp 0.6s ease';
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Newsletter form submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = newsletterForm.querySelector('input').value;
+                alert(`Thank you for subscribing with: ${email}\nYou'll receive updates about St. Joseph's College!`);
+                newsletterForm.reset();
+            });
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.feature-card, .board-member, .contact-card, .gallery-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.8s ease';
+            observer.observe(el);
+        });
+
+        // Mobile menu toggle (functionality for future implementation)
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                // Simple toggle logic for mobile menu
+                if (window.getComputedStyle(navLinks).display === 'none' || window.innerWidth <= 768) {
+                    navLinks.style.display = 'flex';
+                    navLinks.style.flexDirection = 'column';
+                    navLinks.style.position = 'absolute';
+                    navLinks.style.top = '100%';
+                    navLinks.style.left = '0';
+                    navLinks.style.width = '100%';
+                    navLinks.style.backgroundColor = 'var(--navy)';
+                    navLinks.style.padding = '1rem 0';
+                } else {
+                    navLinks.style.display = 'none';
+                }
+            });
+
+             // Hide menu when clicking a link
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        navLinks.style.display = 'none';
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
